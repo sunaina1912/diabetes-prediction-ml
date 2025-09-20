@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body { background-color: #f7f9fc; }
+        .container { max-width: 500px; margin-top: 50px; }
+        .form-control { margin-bottom: 15px; }
+        .btn { font-size: 18px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-center mt-3">Diabetes Prediction</h2>
+        <form action="/predict" method="POST">
+            <div class="form-group">
+                <label>Pregnancies</label>
+                <input type="number" class="form-control" name="pregnancies" required placeholder="E.g., 2">
+            </div>
+            <div class="form-group">
+                <label>Glucose</label>
+                <input type="number" class="form-control" name="glucose" required placeholder="E.g., 85">
+            </div>
+            <div class="form-group">
+                <label>Blood Pressure</label>
+                <input type="number" class="form-control" name="blood_pressure" required placeholder="E.g., 70">
+            </div>
+            <div class="form-group">
+                <label>Skin Thickness</label>
+                <input type="number" class="form-control" name="skin_thickness" required placeholder="E.g., 20">
+            </div>
+            <div class="form-group">
+                <label>Insulin</label>
+                <input type="number" class="form-control" name="insulin" required placeholder="E.g., 80">
+            </div>
+            <div class="form-group">
+                <label>BMI</label>
+                <input type="number" step="0.1" class="form-control" name="bmi" required placeholder="E.g., 28.2">
+            </div>
+            <div class="form-group">
+                <label>Diabetes Pedigree Function</label>
+                <input type="number" step="0.01" class="form-control" name="diabetes_pedigree_function" required placeholder="E.g., 0.372">
+            </div>
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" class="form-control" name="age" required placeholder="E.g., 32">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Predict</button>
+        </form>
+        {% if prediction_text %}
+            <div class="alert alert-info mt-3">{{ prediction_text }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
